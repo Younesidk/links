@@ -26,7 +26,7 @@ interface LinkRow {
 
 const DEFAULT_PROFILE: Profile = {
 	id: 1,
-	display_name: 'Personal Hub',
+	display_name: 'Younes',
 	bio: 'Curated links, builds, and notes.',
 	avatar_url: '/previews/avatar.svg',
 	socials: [],

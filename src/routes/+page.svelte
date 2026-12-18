@@ -9,13 +9,20 @@
 	const profile = $derived(data.profile);
 	const links = $derived(data.links);
 	const countLabel = $derived(String(links.length).padStart(2, '0'));
+	const displayName = $derived(profile.display_name?.trim() || 'Younes');
+	const pageTitle = $derived(`${displayName} — Links`);
+	const pageDescription = $derived(profile.bio?.trim() || 'Curated links, builds, and notes.');
 </script>
 
 <svelte:head>
-	<title>{profile.display_name} — Links</title>
-	{#if profile.bio}
-		<meta name="description" content={profile.bio} />
-	{/if}
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
 </svelte:head>
 
 <div class="mx-auto min-h-dvh w-full max-w-[1080px] px-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-12 lg:px-10 lg:py-16">
