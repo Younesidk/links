@@ -12,7 +12,7 @@ export default defineConfig({
 		},
 		env: {
 			DB: bindings.d1({
-				id: '00000000-0000-0000-0000-000000000000',
+				id: 'f172ea93-20f3-435b-b1bf-f6674c322d25',
 				name: 'links-db'
 			})
 		}

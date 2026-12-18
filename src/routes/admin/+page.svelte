@@ -8,6 +8,7 @@
 	let { data }: PageProps = $props();
 
 	let activeTab = $state<'links' | 'profile'>('links');
+	let showMobileAddForm = $state(false);
 	let links = $derived<LinkItem[]>(data.links);
 	let profile = $derived<Profile>(data.profile);
 
@@ -33,6 +34,7 @@
 
 	function handleCreated(created: LinkItem) {
 		links = [...links, created];
+		showMobileAddForm = false;
 		showStatus(`Added "${created.title}".`);
 	}
 
@@ -128,31 +130,31 @@
 	<title>Admin — {profile.display_name}</title>
 </svelte:head>
 
-<div class="min-h-dvh pb-16">
-	<header class="sticky top-0 z-30 border-b border-hairline bg-obsidian/92 backdrop-blur-md">
-		<div class="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-			<div class="flex items-center gap-3">
-				<div class="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline-strong bg-surface font-mono text-xs font-medium text-ochre">
+<div class="min-h-dvh pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16">
+	<header class="static border-b border-hairline bg-obsidian/92 backdrop-blur-md md:sticky md:top-0 md:z-30">
+		<div class="mx-auto flex max-w-[1040px] items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+			<div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+				<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline-strong bg-surface font-mono text-xs font-medium text-ochre">
 					//
 				</div>
-				<div>
-					<h1 class="text-sm font-semibold tracking-[-0.01em] text-ink sm:text-base">
+				<div class="min-w-0">
+					<h1 class="truncate text-sm font-semibold tracking-[-0.01em] text-ink sm:text-base">
 						Links Studio
 					</h1>
-					<p class="font-mono text-[11px] text-ink-muted">
-						LOCAL D1 · {activeCount}/{links.length} ACTIVE · {totalClicks} CLICKS
+					<p class="hidden font-mono text-[11px] text-ink-muted sm:block">
+						CLOUDFLARE D1 · {activeCount}/{links.length} ACTIVE · {totalClicks} CLICKS
 					</p>
 				</div>
 			</div>
 
-			<div class="flex items-center gap-2 sm:gap-3">
-				<nav aria-label="Editor sections" class="inline-flex rounded-lg border border-hairline bg-surface p-1">
+			<div class="flex shrink-0 items-center gap-2 sm:gap-3">
+				<nav aria-label="Editor sections" class="inline-flex rounded-lg border border-hairline bg-surface p-0.5 sm:p-1">
 					<button
 						type="button"
 						onclick={() => (activeTab = 'links')}
 						aria-current={activeTab === 'links' ? 'page' : undefined}
 						class={[
-							'h-9 cursor-pointer rounded-md px-3 text-xs font-medium transition-colors',
+							'h-9 cursor-pointer rounded-md px-2.5 text-xs font-medium transition-colors sm:px-3',
 							activeTab === 'links'
 								? 'bg-surface-raised text-ochre'
 								: 'text-ink-secondary hover:text-ink'
@@ -165,7 +167,7 @@
 						onclick={() => (activeTab = 'profile')}
 						aria-current={activeTab === 'profile' ? 'page' : undefined}
 						class={[
-							'h-9 cursor-pointer rounded-md px-3 text-xs font-medium transition-colors',
+							'h-9 cursor-pointer rounded-md px-2.5 text-xs font-medium transition-colors sm:px-3',
 							activeTab === 'profile'
 								? 'bg-surface-raised text-ochre'
 								: 'text-ink-secondary hover:text-ink'
@@ -177,16 +179,18 @@
 
 				<a
 					href="/"
-					class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-ochre/70 hover:bg-surface-raised sm:h-10"
+					aria-label="View live page"
+					class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-hairline-strong bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-ochre/70 hover:bg-surface-raised sm:px-3.5"
 				>
-					<span>View live page</span>
+					<span class="sm:hidden">Live</span>
+					<span class="hidden sm:inline">View live page</span>
 					<span aria-hidden="true">&rarr;</span>
 				</a>
 			</div>
 		</div>
 	</header>
 
-	<main class="mx-auto mt-6 flex max-w-[1040px] flex-col gap-6 px-4 sm:mt-8 sm:px-6 lg:px-8">
+	<main class="mx-auto mt-5 flex max-w-[1040px] flex-col gap-5 px-4 sm:mt-8 sm:gap-6 sm:px-6 lg:px-8">
 		{#if statusBanner}
 			<div
 				role={statusTone === 'error' ? 'alert' : 'status'}
@@ -210,18 +214,41 @@
 		{/if}
 
 		{#if activeTab === 'links'}
-			<AddLinkForm onCreated={handleCreated} />
+			<!-- Mobile quick toggle button right above links list -->
+			<div class="lg:hidden">
+				<button
+					type="button"
+					onclick={() => (showMobileAddForm = !showMobileAddForm)}
+					aria-expanded={showMobileAddForm}
+					class={[
+						'inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors active:scale-[0.99]',
+						showMobileAddForm
+							? 'border-hairline-strong bg-surface text-ink-secondary hover:text-ink'
+							: 'border-ochre bg-ochre text-obsidian hover:bg-ochre-bright'
+					]}
+				>
+					<span>{showMobileAddForm ? 'Hide add link form' : '+ Add link'}</span>
+				</button>
+			</div>
+
+			<!-- Always visible on desktop (lg+), expandable on mobile -->
+			<div class={[showMobileAddForm ? 'block' : 'hidden lg:block']}>
+				<AddLinkForm
+					onCreated={handleCreated}
+					onClose={() => (showMobileAddForm = false)}
+				/>
+			</div>
 
 			<section class="flex flex-col gap-3">
 				<div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
 					<div>
 						<h2 class="text-sm font-semibold text-ink sm:text-base">Manage &amp; reorder links</h2>
 						<p class="text-xs text-ink-secondary">
-							Use Up/Down buttons on any device, or drag cards on desktop. Changes save immediately to local D1.
+							Use Up/Down buttons on any device, or drag cards on desktop. Changes save immediately.
 						</p>
 					</div>
 					<span class="font-mono text-[11px] text-ink-muted">
-						{reordering ? 'SAVING ORDER...' : `${links.length} TOTAL`}
+						{reordering ? 'SAVING ORDER...' : `${activeCount}/${links.length} ACTIVE · ${totalClicks} CLICKS`}
 					</span>
 				</div>
 
@@ -249,7 +276,7 @@
 					<div class="rounded-xl border border-dashed border-hairline bg-surface p-8 text-center">
 						<p class="font-mono text-xs text-ink-muted uppercase">No links yet</p>
 						<p class="mt-1.5 text-sm text-ink-secondary">
-							Use the form above to fetch a preview and add your first link.
+							Tap "+ Add link" to fetch a preview and create your first link.
 						</p>
 					</div>
 				{/if}

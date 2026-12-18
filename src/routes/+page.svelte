@@ -18,9 +18,8 @@
 	{/if}
 </svelte:head>
 
-<div class="mx-auto min-h-dvh w-full max-w-[1080px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-16">
+<div class="mx-auto min-h-dvh w-full max-w-[1080px] px-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-12 lg:px-10 lg:py-16">
 	<div class="grid grid-cols-1 gap-10 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-14">
-		<!-- Profile Column (sticky editorial rail on desktop) -->
 		<aside class="lg:sticky lg:top-16 lg:self-start">
 			<div class="flex flex-col gap-5">
 				<div class="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-5">
@@ -73,18 +72,10 @@
 					<span class="font-mono text-xs text-ink-muted">
 						{countLabel} {links.length === 1 ? 'LINK' : 'LINKS'}
 					</span>
-					<a
-						href="/admin"
-						class="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:text-ochre"
-					>
-						<span>Edit hub</span>
-						<span aria-hidden="true">&rarr;</span>
-					</a>
 				</div>
 			</div>
 		</aside>
 
-		<!-- Link Feed -->
 		<main class="min-w-0">
 			{#if links.length > 0}
 				<div class="mb-4 flex items-center justify-between border-b border-hairline pb-3">
@@ -107,15 +98,8 @@
 				<div class="rounded-xl border border-hairline bg-surface p-8 text-center">
 					<p class="font-mono text-xs tracking-wider text-ink-muted uppercase">No active links</p>
 					<p class="mt-2 text-sm text-ink-secondary">
-						Add your first link or toggle existing links active in the editor.
+						Check back soon for new links and updates.
 					</p>
-					<a
-						href="/admin"
-						class="mt-5 inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-hairline-strong bg-surface-raised px-4 text-sm font-medium text-ink transition-colors hover:border-ochre/60 hover:text-white"
-					>
-						<span>Open editor</span>
-						<span aria-hidden="true">&rarr;</span>
-					</a>
 				</div>
 			{/if}
 
@@ -123,13 +107,6 @@
 				<span class="font-mono text-xs text-ink-muted">
 					{countLabel} {links.length === 1 ? 'LINK' : 'LINKS'}
 				</span>
-				<a
-					href="/admin"
-					class="inline-flex h-11 cursor-pointer items-center gap-1.5 px-2 font-mono text-xs text-ink-muted transition-colors hover:text-ochre"
-				>
-					<span>Edit hub</span>
-					<span aria-hidden="true">&rarr;</span>
-				</a>
 			</footer>
 		</main>
 	</div>

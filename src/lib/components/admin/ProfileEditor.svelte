@@ -105,7 +105,7 @@
 				Update your public identity, bio, avatar URL, and quick social icons.
 			</p>
 		</div>
-		<span class="font-mono text-[11px] text-ink-muted">PUT /api/admin/profile</span>
+		<span class="hidden font-mono text-[11px] text-ink-muted sm:inline">PUT /api/admin/profile</span>
 	</div>
 
 	<form onsubmit={handleSubmit} class="flex flex-col gap-5">
@@ -130,7 +130,7 @@
 						bind:value={displayName}
 						maxlength="80"
 						required
-						class="h-11 w-full rounded-lg border border-hairline bg-obsidian px-3.5 text-sm text-ink focus:border-ochre focus:outline-none"
+						class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-obsidian px-3.5 text-base text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					/>
 				</div>
 
@@ -143,7 +143,7 @@
 						type="text"
 						bind:value={avatarUrl}
 						placeholder="https://... or /previews/avatar.svg"
-						class="h-11 w-full rounded-lg border border-hairline bg-obsidian px-3.5 font-mono text-xs text-ink focus:border-ochre focus:outline-none"
+						class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-obsidian px-3.5 font-mono text-base text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					/>
 				</div>
 
@@ -156,7 +156,7 @@
 						rows="3"
 						bind:value={bio}
 						maxlength="280"
-						class="w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-sm leading-relaxed text-ink focus:border-ochre focus:outline-none"
+						class="w-full rounded-lg border border-hairline bg-obsidian px-3.5 py-2.5 text-base leading-relaxed text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					></textarea>
 				</div>
 			</div>
@@ -172,7 +172,7 @@
 					type="button"
 					onclick={addSocialRow}
 					disabled={socials.length >= 8}
-					class="h-9 cursor-pointer rounded-lg border border-hairline-strong bg-surface-raised px-3 text-xs font-medium text-ink hover:border-ochre/60 disabled:opacity-40"
+					class="h-10 cursor-pointer rounded-lg border border-hairline-strong bg-surface-raised px-3 text-xs font-medium text-ink hover:border-ochre/60 disabled:opacity-40 sm:h-9"
 				>
 					+ Add social
 				</button>
@@ -181,15 +181,15 @@
 			{#if socials.length > 0}
 				<div class="flex flex-col gap-2.5">
 					{#each socials as social, i (social.uid)}
-						<div class="grid grid-cols-1 gap-2 rounded-lg border border-hairline bg-obsidian/70 p-2.5 sm:grid-cols-[140px_140px_minmax(0,1fr)_auto] sm:items-center">
+						<div class="grid grid-cols-1 gap-2 rounded-lg border border-hairline bg-obsidian/70 p-3 sm:grid-cols-[150px_140px_minmax(0,1fr)_auto] sm:items-center sm:p-2.5">
 							<div class="flex items-center gap-2">
-								<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-hairline bg-surface text-ink-secondary">
+								<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary sm:h-10 sm:w-10">
 									<SocialIcon platform={social.platform} class="h-4 w-4" />
 								</span>
 								<select
 									aria-label={`Social ${i + 1} platform`}
 									bind:value={social.platform}
-									class="h-9 min-w-0 flex-1 rounded-md border border-hairline bg-surface px-2 text-xs text-ink focus:border-ochre focus:outline-none"
+									class="h-11 min-h-11 min-w-0 flex-1 rounded-lg border border-hairline bg-surface px-3 text-base text-ink focus:border-ochre focus:outline-none sm:h-10 sm:min-h-10 sm:text-xs"
 								>
 									{#each platformOptions as opt (opt.value)}
 										<option value={opt.value}>{opt.label}</option>
@@ -202,7 +202,7 @@
 								aria-label={`Social ${i + 1} label`}
 								bind:value={social.label}
 								placeholder="Label"
-								class="h-9 rounded-md border border-hairline bg-surface px-2.5 text-xs text-ink focus:border-ochre focus:outline-none"
+								class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-surface px-3.5 text-base text-ink focus:border-ochre focus:outline-none sm:h-10 sm:min-h-10 sm:px-2.5 sm:text-xs"
 							/>
 
 							<input
@@ -210,14 +210,14 @@
 								aria-label={`Social ${i + 1} URL`}
 								bind:value={social.url}
 								placeholder="https://... or mailto:..."
-								class="h-9 rounded-md border border-hairline bg-surface px-2.5 font-mono text-xs text-ink focus:border-ochre focus:outline-none"
+								class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-surface px-3.5 font-mono text-base text-ink focus:border-ochre focus:outline-none sm:h-10 sm:min-h-10 sm:px-2.5 sm:text-xs"
 							/>
 
 							<button
 								type="button"
 								onclick={() => removeSocialRow(social.uid)}
 								aria-label={`Remove social ${i + 1}`}
-								class="h-9 cursor-pointer rounded-md border border-hairline bg-surface px-3 text-xs text-ink-muted hover:border-danger/60 hover:text-red-300"
+								class="h-11 w-full cursor-pointer rounded-lg border border-hairline bg-surface px-3 text-xs text-ink-muted hover:border-danger/60 hover:text-red-300 sm:h-10 sm:w-auto"
 							>
 								Remove
 							</button>
@@ -247,7 +247,7 @@
 			<button
 				type="submit"
 				disabled={saving}
-				class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg bg-ochre px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-ochre-bright active:scale-[0.98] disabled:opacity-50"
+				class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-ochre px-5 text-sm font-semibold text-obsidian transition-colors hover:bg-ochre-bright active:scale-[0.98] disabled:opacity-50 sm:w-auto"
 			>
 				{saving ? 'Saving...' : 'Save Profile'}
 			</button>

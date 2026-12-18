@@ -181,7 +181,6 @@
 	]}
 >
 	<div class="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
-		<!-- Left: Drag handle + explicit Up/Down controls -->
 		<div class="flex items-center justify-between gap-2 sm:justify-start">
 			<div class="flex items-center gap-1.5">
 				<span
@@ -230,7 +229,6 @@
 			<span class="font-mono text-xs text-ink-muted sm:hidden">#{positionLabel}</span>
 		</div>
 
-		<!-- Middle: Thumbnail + Metadata -->
 		<div class="flex min-w-0 flex-1 items-center gap-3.5">
 			<PreviewImage
 				src={link.image_url}
@@ -239,7 +237,7 @@
 				url={link.url}
 				variant="compact"
 				class={[
-					'h-14 w-20 shrink-0 rounded-lg border border-hairline sm:h-16 sm:w-24',
+					'aspect-[1200/630] w-[104px] shrink-0 rounded-lg border border-hairline sm:w-[124px]',
 					!link.is_active ? 'opacity-50 grayscale' : ''
 				].join(' ')}
 			/>
@@ -279,41 +277,9 @@
 			</div>
 		</div>
 
-		<!-- Right: Active toggle, Edit, Delete -->
-		<div class="flex flex-wrap items-center justify-end gap-2 border-t border-hairline pt-3 sm:border-t-0 sm:pt-0">
-			<button
-				type="button"
-				onclick={toggleActive}
-				disabled={busy}
-				aria-pressed={link.is_active}
-				class={[
-					'inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 font-mono text-xs transition-colors sm:h-9',
-					link.is_active
-						? 'border-hairline-strong bg-obsidian text-ink hover:border-ochre/60'
-						: 'border-hairline bg-obsidian text-ink-muted hover:text-ink'
-				]}
-			>
-				<span
-					class={[
-						'h-2 w-2 rounded-full',
-						link.is_active ? 'bg-ochre' : 'bg-ink-muted/40'
-					]}
-					aria-hidden="true"
-				></span>
-				<span>{link.is_active ? 'Active' : 'Hidden'}</span>
-			</button>
-
-			<button
-				type="button"
-				onclick={editing ? closeEditor : openEditor}
-				disabled={busy}
-				class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-3 text-xs font-medium text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink sm:h-9"
-			>
-				{editing ? 'Close' : 'Edit'}
-			</button>
-
+		<div class="w-full border-t border-hairline pt-3 sm:w-auto sm:border-t-0 sm:pt-0">
 			{#if confirmingDelete}
-				<div class="flex items-center gap-1.5">
+				<div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
 					<button
 						type="button"
 						onclick={confirmDelete}
@@ -326,20 +292,53 @@
 						type="button"
 						onclick={() => (confirmingDelete = false)}
 						disabled={busy}
-						class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-2.5 text-xs text-ink-secondary hover:text-ink sm:h-9"
+						class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-3 text-xs text-ink-secondary hover:text-ink sm:h-9"
 					>
 						Cancel
 					</button>
 				</div>
 			{:else}
-				<button
-					type="button"
-					onclick={() => (confirmingDelete = true)}
-					disabled={busy}
-					class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-3 text-xs font-medium text-ink-muted transition-colors hover:border-danger/60 hover:text-red-300 sm:h-9"
-				>
-					Delete
-				</button>
+				<div class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:items-center">
+					<button
+						type="button"
+						onclick={toggleActive}
+						disabled={busy}
+						aria-pressed={link.is_active}
+						class={[
+							'inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 font-mono text-xs transition-colors sm:h-9',
+							link.is_active
+								? 'border-hairline-strong bg-obsidian text-ink hover:border-ochre/60'
+								: 'border-hairline bg-obsidian text-ink-muted hover:text-ink'
+						]}
+					>
+						<span
+							class={[
+								'h-2 w-2 rounded-full',
+								link.is_active ? 'bg-ochre' : 'bg-ink-muted/40'
+							]}
+							aria-hidden="true"
+						></span>
+						<span>{link.is_active ? 'Active' : 'Hidden'}</span>
+					</button>
+
+					<button
+						type="button"
+						onclick={editing ? closeEditor : openEditor}
+						disabled={busy}
+						class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-3 text-xs font-medium text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink sm:h-9"
+					>
+						{editing ? 'Close' : 'Edit'}
+					</button>
+
+					<button
+						type="button"
+						onclick={() => (confirmingDelete = true)}
+						disabled={busy}
+						class="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-obsidian px-3 text-xs font-medium text-ink-muted transition-colors hover:border-danger/60 hover:text-red-300 sm:h-9"
+					>
+						Delete
+					</button>
+				</div>
 			{/if}
 		</div>
 	</div>
@@ -350,7 +349,6 @@
 		</div>
 	{/if}
 
-	<!-- Inline Edit Drawer -->
 	{#if editing}
 		<form
 			onsubmit={saveEdit}
@@ -367,7 +365,7 @@
 
 			<div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
 				<div>
-					<label for={`edit-title-${link.id}`} class="mb-1 block text-xs text-ink-secondary">
+					<label for={`edit-title-${link.id}`} class="mb-1.5 block text-xs text-ink-secondary">
 						Title
 					</label>
 					<input
@@ -376,35 +374,36 @@
 						bind:value={draftTitle}
 						maxlength="140"
 						required
-						class="h-10 w-full rounded-lg border border-hairline bg-surface px-3 text-sm text-ink focus:border-ochre focus:outline-none"
+						class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-surface px-3.5 text-base text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					/>
 				</div>
 
 				<div>
-					<label for={`edit-url-${link.id}`} class="mb-1 block text-xs text-ink-secondary">
+					<label for={`edit-url-${link.id}`} class="mb-1.5 block text-xs text-ink-secondary">
 						URL
 					</label>
-					<div class="flex gap-2">
+					<div class="flex flex-col gap-2 sm:flex-row">
 						<input
 							id={`edit-url-${link.id}`}
 							type="text"
+							inputmode="url"
 							bind:value={draftUrl}
 							required
-							class="h-10 min-w-0 flex-1 rounded-lg border border-hairline bg-surface px-3 font-mono text-xs text-ink focus:border-ochre focus:outline-none"
+							class="h-11 min-h-11 w-full shrink-0 rounded-lg border border-hairline bg-surface px-3.5 font-mono text-base text-ink focus:border-ochre focus:outline-none sm:min-w-0 sm:flex-1 sm:text-sm"
 						/>
 						<button
 							type="button"
 							onclick={refetchPreview}
 							disabled={refetching}
-							class="h-10 shrink-0 cursor-pointer rounded-lg border border-hairline-strong bg-surface-raised px-3 font-mono text-xs text-ink-secondary hover:text-ink disabled:opacity-50"
+							class="h-11 w-full shrink-0 cursor-pointer rounded-lg border border-hairline-strong bg-surface-raised px-3.5 font-mono text-xs text-ink-secondary hover:text-ink disabled:opacity-50 sm:w-auto"
 						>
-							{refetching ? '...' : 'Refetch'}
+							{refetching ? 'Fetching...' : 'Refetch'}
 						</button>
 					</div>
 				</div>
 
 				<div>
-					<label for={`edit-subtitle-${link.id}`} class="mb-1 block text-xs text-ink-secondary">
+					<label for={`edit-subtitle-${link.id}`} class="mb-1.5 block text-xs text-ink-secondary">
 						Subtitle
 					</label>
 					<input
@@ -412,32 +411,32 @@
 						type="text"
 						bind:value={draftSubtitle}
 						maxlength="240"
-						class="h-10 w-full rounded-lg border border-hairline bg-surface px-3 text-sm text-ink focus:border-ochre focus:outline-none"
+						class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-surface px-3.5 text-base text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					/>
 				</div>
 
 				<div>
-					<label for={`edit-image-${link.id}`} class="mb-1 block text-xs text-ink-secondary">
+					<label for={`edit-image-${link.id}`} class="mb-1.5 block text-xs text-ink-secondary">
 						Preview Image URL
 					</label>
 					<input
 						id={`edit-image-${link.id}`}
 						type="text"
 						bind:value={draftImageUrl}
-						class="h-10 w-full rounded-lg border border-hairline bg-surface px-3 font-mono text-xs text-ink focus:border-ochre focus:outline-none"
+						class="h-11 min-h-11 w-full rounded-lg border border-hairline bg-surface px-3.5 font-mono text-base text-ink focus:border-ochre focus:outline-none sm:text-sm"
 					/>
 				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center justify-between gap-3">
-				<fieldset class="inline-flex rounded-lg border border-hairline bg-surface p-1">
+			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+				<fieldset class="inline-flex w-fit rounded-lg border border-hairline bg-surface p-1">
 					<legend class="sr-only">Card style</legend>
 					<button
 						type="button"
 						onclick={() => (draftStyle = 'compact')}
 						aria-pressed={draftStyle === 'compact'}
 						class={[
-							'h-8 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors',
+							'h-9 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors',
 							draftStyle === 'compact'
 								? 'bg-surface-raised text-ochre'
 								: 'text-ink-secondary hover:text-ink'
@@ -450,7 +449,7 @@
 						onclick={() => (draftStyle = 'featured')}
 						aria-pressed={draftStyle === 'featured'}
 						class={[
-							'h-8 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors',
+							'h-9 cursor-pointer rounded-md px-3 font-mono text-xs transition-colors',
 							draftStyle === 'featured'
 								? 'bg-surface-raised text-ochre'
 								: 'text-ink-secondary hover:text-ink'
@@ -460,18 +459,18 @@
 					</button>
 				</fieldset>
 
-				<div class="flex items-center gap-2">
+				<div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center">
 					<button
 						type="button"
 						onclick={closeEditor}
-						class="h-10 cursor-pointer rounded-lg border border-hairline bg-surface px-4 text-xs font-medium text-ink-secondary hover:text-ink"
+						class="h-11 cursor-pointer rounded-lg border border-hairline bg-surface px-4 text-xs font-medium text-ink-secondary hover:text-ink sm:h-10"
 					>
 						Cancel
 					</button>
 					<button
 						type="submit"
 						disabled={busy}
-						class="h-10 cursor-pointer rounded-lg bg-ochre px-4 text-xs font-semibold text-obsidian hover:bg-ochre-bright disabled:opacity-50"
+						class="h-11 cursor-pointer rounded-lg bg-ochre px-4 text-xs font-semibold text-obsidian hover:bg-ochre-bright disabled:opacity-50 sm:h-10"
 					>
 						{busy ? 'Saving...' : 'Save changes'}
 					</button>

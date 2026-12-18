@@ -1,7 +1,12 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "links",
+	"main": ".cloudflare/output/v1/workers/default/bundle/index.js",
 	"compatibility_date": "2026-12-18",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".cloudflare/output/v1/workers/default/assets"
+	},
 	"observability": {
 		"enabled": true,
 		"traces": {
@@ -12,7 +17,7 @@
 		{
 			"binding": "DB",
 			"database_name": "links-db",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "f172ea93-20f3-435b-b1bf-f6674c322d25",
 			"migrations_dir": "migrations"
 		}
 	]
