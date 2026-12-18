@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#151412"/>
+  <rect x="64" y="64" width="1072" height="502" stroke="#2E2B26" stroke-width="1.5"/>
+  <line x1="420" y1="64" x2="420" y2="566" stroke="#2E2B26" stroke-width="1.5"/>
+  <line x1="420" y1="315" x2="1136" y2="315" stroke="#2E2B26" stroke-width="1.5"/>
+  <text x="104" y="138" fill="#E5A93C" font-family="monospace" font-size="18" letter-spacing="3">ESSAY NO. 04</text>
+  <text x="104" y="240" fill="#F4F3EE" font-family="sans-serif" font-size="54" font-weight="700">Quiet</text>
+  <text x="104" y="302" fill="#F4F3EE" font-family="sans-serif" font-size="54" font-weight="700">Systems</text>
+  <text x="104" y="364" fill="#9E9A90" font-family="sans-serif" font-size="22">Surface restraint,</text>
+  <text x="104" y="396" fill="#9E9A90" font-family="sans-serif" font-size="22">hairline grids, and</text>
+  <text x="104" y="428" fill="#9E9A90" font-family="sans-serif" font-size="22">optical rhythm.</text>
+  <text x="104" y="522" fill="#7D7A72" font-family="monospace" font-size="16">12 MIN READ · 2026</text>
+
+  <!-- Right top Swiss composition -->
+  <circle cx="620" cy="190" r="78" stroke="#F4F3EE" stroke-width="1.5"/>
+  <circle cx="660" cy="190" r="78" stroke="#E5A93C" stroke-width="1.5"/>
+  <text x="812" y="176" fill="#F4F3EE" font-family="monospace" font-size="20">CONTRAST >= 4.5:1</text>
+  <text x="812" y="210" fill="#9E9A90" font-family="monospace" font-size="17">GRID UNIT: 8PX</text>
+  <text x="812" y="244" fill="#9E9A90" font-family="monospace" font-size="17">BORDER: 1PX HAIRLINE</text>
+
+  <!-- Right bottom typographic specimen -->
+  <text x="476" y="458" fill="#2A2824" font-family="sans-serif" font-size="148" font-weight="700">Aa</text>
+  <text x="720" y="422" fill="#F4F3EE" font-family="sans-serif" font-size="28" font-weight="600">Instrument Sans</text>
+  <text x="720" y="460" fill="#E5A93C" font-family="monospace" font-size="20">JetBrains Mono 0123456789</text>
+  <text x="720" y="496" fill="#9E9A90" font-family="sans-serif" font-size="18">Tactile dark obsidian without visual noise.</text>
+</svg>

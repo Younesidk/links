@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#101114"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E2027" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="12" stroke="#282A33" stroke-width="1.5" fill="#131419" fill-opacity="0.88"/>
+  <line x1="72" y1="136" x2="1128" y2="136" stroke="#24262F" stroke-width="1"/>
+  <circle cx="108" cy="104" r="6" fill="#E5A93C"/>
+  <circle cx="130" cy="104" r="6" fill="#343746"/>
+  <circle cx="152" cy="104" r="6" fill="#343746"/>
+  <text x="184" y="110" fill="#9E9DA8" font-family="monospace" font-size="18" letter-spacing="2">CLUSTER://PROXMOX-MESH-01</text>
+  <text x="955" y="110" fill="#E5A93C" font-family="monospace" font-size="16">UPTIME 99.98%</text>
+
+  <!-- Nodes -->
+  <rect x="132" y="206" width="232" height="122" rx="8" fill="#191B22" stroke="#363946" stroke-width="1.5"/>
+  <text x="156" y="242" fill="#F4F3EE" font-family="sans-serif" font-size="22" font-weight="600">PVE-NODE-01</text>
+  <text x="156" y="274" fill="#8E8D99" font-family="monospace" font-size="15">10.42.0.11 · 64G ECC</text>
+  <rect x="156" y="294" width="144" height="8" rx="4" fill="#262934"/>
+  <rect x="156" y="294" width="96" height="8" rx="4" fill="#E5A93C"/>
+
+  <rect x="484" y="206" width="232" height="122" rx="8" fill="#191B22" stroke="#E5A93C" stroke-width="1.5"/>
+  <text x="508" y="242" fill="#F4F3EE" font-family="sans-serif" font-size="22" font-weight="600">CF-TUNNEL-GW</text>
+  <text x="508" y="274" fill="#E5A93C" font-family="monospace" font-size="15">QUIC · ZERO-TRUST</text>
+  <rect x="508" y="294" width="144" height="8" rx="4" fill="#262934"/>
+  <rect x="508" y="294" width="118" height="8" rx="4" fill="#F4F3EE"/>
+
+  <rect x="836" y="206" width="232" height="122" rx="8" fill="#191B22" stroke="#363946" stroke-width="1.5"/>
+  <text x="860" y="242" fill="#F4F3EE" font-family="sans-serif" font-size="22" font-weight="600">ZFS-VAULT-02</text>
+  <text x="860" y="274" fill="#8E8D99" font-family="monospace" font-size="15">RAIDZ2 · 48TB RAW</text>
+  <rect x="860" y="294" width="144" height="8" rx="4" fill="#262934"/>
+  <rect x="860" y="294" width="72" height="8" rx="4" fill="#9E9DA8"/>
+
+  <!-- Connectors -->
+  <path d="M364 267H484" stroke="#E5A93C" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M716 267H836" stroke="#5A5E70" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M600 328V410" stroke="#E5A93C" stroke-width="2"/>
+
+  <!-- Bottom Edge Bar -->
+  <rect x="240" y="410" width="720" height="88" rx="8" fill="#16181F" stroke="#2D303C" stroke-width="1.5"/>
+  <text x="276" y="448" fill="#F4F3EE" font-family="monospace" font-size="18">WIREGUARD MESH  ·  VLAN 10 / 20 / 40  ·  DECLARATIVE INFRA</text>
+  <text x="276" y="478" fill="#8E8D99" font-family="monospace" font-size="15">github.com/younes/homelab — topology, compose stacks &amp; runbooks</text>
+</svg>

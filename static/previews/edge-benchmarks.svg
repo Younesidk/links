@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#121317"/>
+  <path d="M64 380H736M64 310H736M64 240H736M64 170H736" stroke="#22242C" stroke-width="1"/>
+  <text x="64" y="96" fill="#E5A93C" font-family="monospace" font-size="18" letter-spacing="2">D1 READ LATENCY (P50 MS)</text>
+  <text x="64" y="130" fill="#F4F3EE" font-family="sans-serif" font-size="34" font-weight="600">Edge SQLite Telemetry</text>
+  <rect x="96" y="276" width="54" height="104" rx="4" fill="#2A2D38"/>
+  <rect x="184" y="236" width="54" height="144" rx="4" fill="#353947"/>
+  <rect x="272" y="260" width="54" height="120" rx="4" fill="#2A2D38"/>
+  <rect x="360" y="196" width="54" height="184" rx="4" fill="#E5A93C"/>
+  <rect x="448" y="246" width="54" height="134" rx="4" fill="#353947"/>
+  <rect x="536" y="220" width="54" height="160" rx="4" fill="#464A5B"/>
+  <rect x="624" y="294" width="54" height="86" rx="4" fill="#2A2D38"/>
+  <text x="96" y="416" fill="#8E8D99" font-family="monospace" font-size="14">AMS</text>
+  <text x="184" y="416" fill="#8E8D99" font-family="monospace" font-size="14">FRA</text>
+  <text x="272" y="416" fill="#8E8D99" font-family="monospace" font-size="14">LHR</text>
+  <text x="360" y="416" fill="#E5A93C" font-family="monospace" font-size="14">IAD</text>
+  <text x="448" y="416" fill="#8E8D99" font-family="monospace" font-size="14">SJC</text>
+  <text x="536" y="416" fill="#8E8D99" font-family="monospace" font-size="14">NRT</text>
+  <text x="624" y="416" fill="#8E8D99" font-family="monospace" font-size="14">SIN</text>
+</svg>
